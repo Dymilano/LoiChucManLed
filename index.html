@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03040a" />
+  <title>Gửi Lời Chúc — THE NEW ERA | PECT 11 YEARS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/wish.css" />
+</head>
+
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <main class="wish-shell">
+    <header class="wish-header">
+      <div class="pect-logo-wrap">
+        <img src="assets/logo-pect.png" alt="Logo PECT" class="pect-logo" />
+      </div>
+      <div class="event-badge">
+        <span class="badge-line"></span>
+        <span class="badge-text gold-text">SINH NHẬT PECT 11 TUỔI</span>
+        <span class="badge-line"></span>
+      </div>
+      <div class="logo-wrap">
+        <img src="assets/logo-the-new-era.png" alt="THE NEW ERA — 11 Years Anniversary" class="event-logo" />
+      </div>
+    </header>
+
+    <!-- Form gửi lời chúc -->
+    <section id="form-card" class="glass-card" aria-label="Biểu mẫu gửi lời chúc">
+      <form id="wish-form" novalidate>
+        <div class="field-group">
+          <label for="input-name" class="field-label">
+            Họ và tên <span class="req">*</span>
+          </label>
+          <input type="text" id="input-name" name="name" class="field-input" placeholder="Nhập họ và tên của bạn..."
+            maxlength="60" autocomplete="name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="input-gen" class="field-label">
+            Bạn F bao nhiêu? <span class="req">*</span>
+          </label>
+          <input type="text" id="input-gen" name="gen" class="field-input" placeholder="VD: F1, F5, F10, Khách mời..."
+            maxlength="30" required />
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="input-message" class="field-label">
+              Gửi lời chúc đến PECT 11 tuổi nhé! <span class="req">*</span>
+            </label>
+            <span id="char-count" class="char-count">0 / 180</span>
+          </div>
+          <textarea id="input-message" name="message" class="field-textarea" rows="4"
+            placeholder="Viết những lời chúc thật ý nghĩa gửi tới đại gia đình PECT nhân dịp sinh nhật 11 tuổi..."
+            maxlength="180" required></textarea>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="submit-btn" class="submit-btn">
+          <span class="btn-text">Gửi lời chúc lên màn hình LED</span>
+          <span class="btn-sparkle" aria-hidden="true">✦</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Trạng thái gửi thành công -->
+    <section id="success-card" class="glass-card success-card" hidden aria-live="polite">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="29" stroke="url(#goldRing)" stroke-width="2.5" />
+          <path d="M20 33.5L28 41.5L45 24" stroke="#F8DE95" stroke-width="3.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="goldRing" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFF5D6" />
+              <stop offset="0.5" stop-color="#E8B74C" />
+              <stop offset="1" stop-color="#B97C18" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2 class="success-title gold-text">Gửi lời chúc thành công!</h2>
+      <p id="success-desc" class="success-desc">
+        Lời chúc của bạn đã xuất hiện trên màn hình LED. Hãy ngước nhìn lên sân khấu nhé!
+      </p>
+
+      <div id="preview-box" class="preview-box">
+        <p id="preview-message" class="preview-message"></p>
+        <div class="preview-author">
+          <span id="preview-name" class="preview-name"></span>
+          <span id="preview-gen" class="preview-gen"></span>
+        </div>
+      </div>
+
+      <button type="button" id="send-another-btn" class="secondary-btn">
+        Gửi thêm một lời chúc khác
+      </button>
+    </section>
+
+    <footer class="wish-footer">
+      <span>THE NEW ERA • PECT 11 YEARS ANNIVERSARY</span>
+    </footer>
+  </main>
+
+  <!-- Firebase Compat SDK (tự động kích hoạt khi có cấu hình trong js/firebase-config.js) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/wish.js"></script>
+</body>
+
+</html>

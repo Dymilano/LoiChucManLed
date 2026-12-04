@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị BTC — THE NEW ERA | PECT 11 YEARS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="header-brand">
+        <img src="assets/logo-the-new-era.png" alt="THE NEW ERA" class="brand-logo" />
+        <div class="brand-meta">
+          <h1 class="brand-title gold-text">QUẢN TRỊ MÀN HÌNH LED — PECT 11 TUỔI</h1>
+          <div class="status-row">
+            <span id="status-badge" class="status-badge is-local">Đang kiểm tra kết nối...</span>
+            <span id="stats-summary" class="stats-summary">0 lời chúc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="led.html" target="_blank" class="btn btn-gold">Mở màn hình LED ↗</a>
+        <a href="index.html" target="_blank" class="btn btn-outline">Trang gửi lời chúc ↗</a>
+        <button type="button" id="btn-export-csv" class="btn btn-outline">Xuất file Excel (CSV)</button>
+      </div>
+    </header>
+
+    <div class="admin-grid">
+      <!-- Cột trái: Bảng điều khiển LED, Test & QR -->
+      <aside class="admin-sidebar">
+        <!-- Điều khiển màn LED thời gian thực -->
+        <section class="panel">
+          <h2 class="panel-title">Điều khiển màn hình LED</h2>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Duyệt lời chúc trước khi lên LED</span>
+              <span class="toggle-hint">Tắt = tự động hiện ngay khi khách gửi</span>
+            </div>
+            <input type="checkbox" id="toggle-approval" class="switch-input" />
+            <span class="switch-track"></span>
+          </label>
+
+          <label class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-label">Hiện dòng "SINH NHẬT PECT 11 TUỔI"</span>
+              <span class="toggle-hint">Hiển thị phía trên logo THE NEW ERA</span>
+            </div>
+            <input type="checkbox" id="toggle-show-title" class="switch-input" checked />
+            <span class="switch-track"></span>
+          </label>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slider-font">Cỡ chữ lời chúc trên LED</label>
+              <span id="val-font" class="slider-val">100%</span>
+            </div>
+            <input type="range" id="slider-font" min="75" max="150" step="5" value="100" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slider-logo">Kích thước Logo trung tâm</label>
+              <span id="val-logo" class="slider-val">100%</span>
+            </div>
+            <input type="range" id="slider-logo" min="70" max="130" step="5" value="100" />
+          </div>
+        </section>
+
+        <!-- Công cụ Test & Chạy thử -->
+        <section class="panel">
+          <h2 class="panel-title">Chạy thử & Giả lập sự kiện</h2>
+          <p class="panel-desc">
+            Dùng để kiểm tra hiệu ứng xuất hiện và tự động thu nhỏ phủ kín trên màn hình LED trước giờ tiệc.
+          </p>
+          <div class="btn-stack">
+            <button type="button" id="btn-add-one" class="btn btn-gold">+ Thêm 1 lời chúc mẫu</button>
+            <button type="button" id="btn-sim-10" class="btn btn-outline">+ Giả lập 10 lời chúc liên tiếp</button>
+            <button type="button" id="btn-sim-24" class="btn btn-outline">+ Giả lập 24 lời chúc (Test phủ kín)</button>
+            <button type="button" id="btn-clear-all" class="btn btn-danger">Xóa toàn bộ lời chúc (Reset)</button>
+          </div>
+        </section>
+
+        <!-- Tạo mã QR đặt bàn -->
+        <section class="panel">
+          <h2 class="panel-title">Tạo mã QR in đặt bàn tiệc</h2>
+          <p class="panel-desc">
+            Dán đường dẫn trang gửi lời chúc sau khi đưa lên mạng (Netlify / Vercel / GitHub Pages).
+          </p>
+          <div class="qr-input-row">
+            <input type="url" id="input-qr-url" class="text-input" placeholder="https://pect11-thenewera.netlify.app/" />
+            <button type="button" id="btn-gen-qr" class="btn btn-outline">Tạo QR</button>
+          </div>
+          <div id="qr-preview-box" class="qr-preview-box">
+            <div id="qr-canvas-holder" class="qr-canvas-holder"></div>
+            <button type="button" id="btn-download-qr" class="btn btn-gold btn-sm">Tải ảnh mã QR (.PNG)</button>
+          </div>
+        </section>
+
+        <!-- Kết nối Firebase -->
+        <section class="panel">
+          <h2 class="panel-title">Kết nối Firebase Realtime</h2>
+          <p class="panel-desc">
+            Để dùng thực tế cho hàng trăm điện thoại, hãy dán thông số vào file <code>js/firebase-config.js</code> hoặc thử nhanh tại đây:
+          </p>
+          <textarea
+            id="input-fb-json"
+            class="code-textarea"
+            rows="4"
+            placeholder='{"apiKey":"...","databaseURL":"https://...-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"..."}'
+          ></textarea>
+          <div class="fb-btn-row">
+            <button type="button" id="btn-save-fb" class="btn btn-outline btn-sm">Lưu & Kết nối</button>
+            <button type="button" id="btn-reset-fb" class="btn btn-ghost btn-sm">Về chế độ Demo</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Cột phải: Danh sách & Duyệt lời chúc -->
+      <main class="admin-main">
+        <section class="panel panel-full">
+          <div class="list-toolbar">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="tab-btn is-active" data-filter="all">
+                Tất cả <span id="count-all" class="tab-pill">0</span>
+              </button>
+              <button type="button" class="tab-btn" data-filter="pending">
+                Chờ duyệt <span id="count-pending" class="tab-pill is-warn">0</span>
+              </button>
+              <button type="button" class="tab-btn" data-filter="approved">
+                Đang hiện LED <span id="count-approved" class="tab-pill">0</span>
+              </button>
+              <button type="button" class="tab-btn" data-filter="hidden">
+                Đã ẩn <span id="count-hidden" class="tab-pill">0</span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <button type="button" id="btn-approve-all" class="btn btn-gold btn-sm" hidden>
+                Duyệt tất cả chờ duyệt
+              </button>
+              <input
+                type="search"
+                id="input-search"
+                class="text-input search-input"
+                placeholder="Tìm theo tên, F, nội dung..."
+              />
+            </div>
+          </div>
+
+          <div id="wishes-list" class="wishes-list">
+            <!-- Render bằng JS -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Firebase Compat SDK & QR Generator -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

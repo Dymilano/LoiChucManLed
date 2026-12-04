@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Màn Hình LED — SINH NHẬT PECT 11 TUỔI | THE NEW ERA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/led.css" />
+</head>
+<body>
+  <!-- Nền sao đen đơn giản, lấp lánh nhẹ -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sân khấu chính màn hình LED -->
+  <main id="led-stage" class="led-stage" aria-label="Màn hình trình chiếu lời chúc">
+    <!-- Vùng trung tâm: Logo PECT + Tên chương trình + Logo THE NEW ERA tách nền -->
+    <section id="center-hero" class="center-hero" aria-label="Tiêu đề chương trình">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-brand-wrap">
+        <img
+          src="assets/logo-pect.png"
+          alt="Logo PECT"
+          class="hero-brand-logo"
+        />
+      </div>
+      <div id="hero-title-wrap" class="hero-title-wrap">
+        <span class="title-ornament" aria-hidden="true"></span>
+        <h1 id="hero-title" class="hero-title gold-text">SINH NHẬT PECT 11 TUỔI</h1>
+        <span class="title-ornament" aria-hidden="true"></span>
+      </div>
+      <div class="hero-logo-wrap">
+        <img
+          src="assets/logo-the-new-era.png"
+          alt="THE NEW ERA — Kỷ Nguyên Mới Vươn Tới Tương Lai — 11 Years Anniversary"
+          class="hero-logo"
+        />
+      </div>
+    </section>
+
+    <!-- Lớp chứa các thẻ lời chúc (tự động sắp xếp vào các góc & khoảng trống quanh trung tâm) -->
+    <section id="wishes-layer" class="wishes-layer" aria-live="polite"></section>
+  </main>
+
+  <!-- Thanh điều khiển ẩn dành cho kỹ thuật viên (chỉ hiện khi di chuột hoặc bấm H) -->
+  <aside id="led-hud" class="led-hud" aria-label="Điều khiển kỹ thuật">
+    <span id="hud-status-dot" class="hud-dot" title="Trạng thái kết nối"></span>
+    <span id="hud-count" class="hud-count">0 lời chúc</span>
+    <span class="hud-sep"></span>
+    <button type="button" id="btn-font-down" class="hud-btn" title="Giảm cỡ chữ (-)">A-</button>
+    <button type="button" id="btn-font-up" class="hud-btn" title="Tăng cỡ chữ (+)">A+</button>
+    <button type="button" id="btn-fullscreen" class="hud-btn" title="Toàn màn hình (F)">Toàn màn hình</button>
+    <span class="hud-sep"></span>
+    <a href="admin.html" target="_blank" class="hud-link">Quản trị</a>
+    <a href="index.html" target="_blank" class="hud-link">Trang gửi chúc</a>
+  </aside>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/led.js"></script>
+</body>
+</html>

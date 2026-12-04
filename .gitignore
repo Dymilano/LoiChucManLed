@@ -1,0 +1,6 @@
+# Bỏ qua file gốc dung lượng lớn và script chạy thử cục bộ khi đẩy lên GitHub/Vercel
+THE NEW ERA TÁCH NỀN.png
+CHAY_THU_LOCAL.bat
+server.ps1
+.DS_Store
+Thumbs.db
