@@ -26,13 +26,6 @@
   const heroTitle = document.getElementById('hero-title');
   const wishesLayer = document.getElementById('wishes-layer');
 
-  const ledHud = document.getElementById('led-hud');
-  const hudDot = document.getElementById('hud-status-dot');
-  const hudCount = document.getElementById('hud-count');
-  const btnFontDown = document.getElementById('btn-font-down');
-  const btnFontUp = document.getElementById('btn-font-up');
-  const btnFullscreen = document.getElementById('btn-fullscreen');
-
   let currentWishes = [];
   let currentSettings = {
     requireApproval: false,
@@ -47,8 +40,6 @@
   const cardMap = new Map();
   let initialLoadDone = false;
   let lastHighlightToken = '';
-  let hudHideTimer = null;
-  let hudPinned = false;
 
   /**
    * Các bậc mật độ (Tiers) khi lời chúc tăng dần:
@@ -310,8 +301,6 @@
       (w) => w && w.status !== 'pending' && w.status !== 'hidden'
     );
 
-    hudCount.textContent = visibleWishes.length + ' lời chúc';
-
     // Cập nhật tiêu đề & tỉ lệ cụm trung tâm
     const tier = getTierForCount(Math.max(1, visibleWishes.length));
     const logoScale = Math.max(0.7, Math.min(1.3, Number(currentSettings.logoScale) || 1));
@@ -468,47 +457,11 @@
     applyHighlightFromSettings(settings.highlightId);
   });
 
-  store.onStatus((status) => {
-    hudDot.classList.remove('is-local', 'is-error');
-    if (status.connectionState === 'error') {
-      hudDot.classList.add('is-error');
-      hudDot.title = 'Lỗi kết nối Firebase';
-    } else if (status.mode === 'local') {
-      hudDot.classList.add('is-local');
-      hudDot.title = 'Chế độ Demo cục bộ (chưa cấu hình Firebase)';
-    } else {
-      hudDot.title = 'Đã kết nối Firebase Realtime';
-    }
-  });
-
   // Cập nhật bố cục mượt mà khi đổi kích thước màn hình / toàn màn hình
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(render, 120);
-  });
-
-  // Ẩn/hiện thanh công cụ kỹ thuật khi di chuột
-  function showHudBriefly() {
-    ledHud.classList.add('is-visible');
-    clearTimeout(hudHideTimer);
-    if (!hudPinned) {
-      hudHideTimer = setTimeout(() => {
-        ledHud.classList.remove('is-visible');
-      }, 3200);
-    }
-  }
-
-  window.addEventListener('mousemove', showHudBriefly, { passive: true });
-  ledHud.addEventListener('mouseenter', () => {
-    clearTimeout(hudHideTimer);
-  });
-  ledHud.addEventListener('mouseleave', () => {
-    if (!hudPinned) {
-      hudHideTimer = setTimeout(() => {
-        ledHud.classList.remove('is-visible');
-      }, 1500);
-    }
   });
 
   function toggleFullscreen() {
@@ -519,30 +472,16 @@
     }
   }
 
-  btnFullscreen.addEventListener('click', toggleFullscreen);
-
-  btnFontUp.addEventListener('click', () => {
-    const next = Math.min(1.5, Math.round(((currentSettings.fontScale || 1) + 0.08) * 100) / 100);
-    store.updateSettings({ fontScale: next });
-  });
-
-  btnFontDown.addEventListener('click', () => {
-    const next = Math.max(0.75, Math.round(((currentSettings.fontScale || 1) - 0.08) * 100) / 100);
-    store.updateSettings({ fontScale: next });
-  });
-
+  // Giữ phím tắt ngầm cho kỹ thuật viên (F: Toàn màn hình, +/-: Cỡ chữ), không hiển thị bất kỳ thanh nào trên LED
   window.addEventListener('keydown', (e) => {
     if (e.key === 'f' || e.key === 'F') {
       toggleFullscreen();
-    } else if (e.key === 'h' || e.key === 'H') {
-      hudPinned = !hudPinned;
-      ledHud.classList.toggle('is-visible', hudPinned);
     } else if (e.key === '+' || e.key === '=') {
-      btnFontUp.click();
-      showHudBriefly();
+      const next = Math.min(1.5, Math.round(((currentSettings.fontScale || 1) + 0.08) * 100) / 100);
+      store.updateSettings({ fontScale: next });
     } else if (e.key === '-' || e.key === '_') {
-      btnFontDown.click();
-      showHudBriefly();
+      const next = Math.max(0.75, Math.round(((currentSettings.fontScale || 1) - 0.08) * 100) / 100);
+      store.updateSettings({ fontScale: next });
     }
   });
 })();
